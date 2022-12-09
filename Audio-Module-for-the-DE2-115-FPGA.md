@@ -27,3 +27,11 @@ The DAC works very similar to the ADC. We have a 32-bit signed integer that we n
 ## Results
 
 This project was fairly successfull. The highpass and lowpass filters seemed to work well, and the audio_module can be used to stream audio from the in line port of the DE2-115 FPGA to the out line port. The echo filter did have an effect on the audio that was output, so I believe I was on the right track. The echo filter only seemed to increase the volume of the output leaving me to believe that I was not holding onto the sample long enough for an echo to be distinguishable from the audio that was played once clock cycle earlier. I believe that giving more of a pause between when the old input is fed back in would have created a more recognizable effect.
+
+## Sources
+
+[I2C and Audio Chip Initialization modules](https://github.com/Reenforcements/VerilogDE2115AudioFilters)
+
+[Wolfson WM8731 Datasheet](http://cdn.sparkfun.com/datasheets/Dev/Arduino/Shields/WolfsonWM8731.pdf)
+
+[DE2-115 User Manual](http://www.terasic.com.tw/attachment/archive/502/DE2_115_User_manual.pdf)
