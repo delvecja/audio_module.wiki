@@ -18,9 +18,9 @@ The Digital signal that goes into the ADC gets sampled at what is called a "samp
 
 ### Applying Filters to the Signal
 
-The filters are easily applied by the use of modules. The modules for the filters are created and instantiated in the top level module. Then the Audio sample from the ADC is set as the input and we use a temporary bus to store the result of the filter. Then we just have a simple case statement where, based on some switches, we select which of the outputs from the filters get redirected to the AudioDAC module for output.
+The filters are easily applied by the use of modules. The modules for the filters are created and instantiated in the top level module. Then the Audio sample from the ADC is set as the input and we use a temporary bus to store the result of the filter. Then we just have a simple case statement where, based on some switches, we select which of the outputs from the filters get redirected to the AudioDAC.v module for output.
 
-### Sending the Signal to DAC
+### Sending the Signal to the DAC
 
 The DAC works very similar to the ADC. We have a 32-bit signed integer that we need to send across the AUD_DACDAT wire. This wire is only one bit wide so we have to send one bit of the 32-bit word each clock cycle until they are all sent. This is done using another counter that keeps track of the bits that have been sent. Then a done signal is sent once the entire sample has been sent back through the DAC.
 
